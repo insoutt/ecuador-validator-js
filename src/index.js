@@ -39,14 +39,24 @@ exports.ruc = function (ruc) {
         throw new Error('El RUC debe ser un string');
     }
     if (!isNumber(ruc)) return false;
+    if (ruc.length !== 13) return false;
 
     const code = parseInt(ruc.substring(0, 2));
-    const lastDigit = parseInt(ruc.substring(12, 13));
-
-    if (lastDigit <= 0 ) return false;
     if (code <= 0 || (code >= 25 && code !== 30)) return false;
 
-    return ruc.length === 13;
+    const thirdDigit = parseInt(ruc[2]);
+
+    if (thirdDigit <= 5) { // persona natural: cédula + establecimiento
+        if (!exports.ci(ruc.substring(0, 10))) return false;
+        return ruc.substring(10, 13) !== '000';
+    }
+    if (thirdDigit === 6) { // entidad pública
+        return ruc.substring(9, 13) !== '0000';
+    }
+    if (thirdDigit === 9) { // persona jurídica / extranjera
+        return ruc.substring(10, 13) !== '000';
+    }
+    return false; // tercer dígito 7 u 8: no existe
 }
 
 exports.cellphone = function (cellphone, type) {
