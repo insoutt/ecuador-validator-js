@@ -9,6 +9,7 @@ describe('Validate CI', function () {
         assert.equal(validator.ci(-1709382786), false);
         assert.equal(validator.ci(4009382786), false);
         assert.equal(validator.ci(1000000000), false);
+        assert.equal(validator.ci('09109859 3'), false);
     });
 
     it('Valid CI', function () {
@@ -31,6 +32,7 @@ describe('Validate RUC', function () {
         assert.equal(validator.ruc(1000000000000), false);
         assert.equal(validator.ruc('0013175071001'), false);
         assert.equal(validator.ruc('4713175071001'), false);
+        assert.equal(validator.ruc('17131750710O1'), false);
 
     });
 
@@ -47,6 +49,9 @@ describe('Validate Cellphone', function () {
         assert.equal(validator.cellphone('984784667'), false);
         assert.equal(validator.cellphone('0884784667'), false);
         assert.equal(validator.cellphone('593084784667'), false);
+        assert.equal(validator.cellphone('09abc45678'), false);
+        assert.equal(validator.cellphone('09 8348466'), false);
+        assert.equal(validator.cellphone('+0991234567'), false);
     });
 
     it('Valid Cellphone', function () {
@@ -98,6 +103,8 @@ describe('Validate Telephone', function () {
         assert.equal(validator.telephone('022895741', 'simple'), false);
         assert.equal(validator.telephone('+59322895741', 'simple'), false);
         assert.equal(validator.telephone('59322895741', 'simple'), false);
+        assert.equal(validator.telephone('2I94798'), false);
+        assert.equal(validator.telephone('+2895741'), false);
     });
 
     it('Valid Telephone', function () {

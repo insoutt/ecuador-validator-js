@@ -57,9 +57,8 @@ exports.cellphone = function (cellphone, type) {
         throw new Error('El número de celular debe ser un string');
     }
 
-    if (!isNumber(cellphone)) return false;
-
     if (type === 'simple') { // 09xxxxxxxx
+        if (!isNumber(cellphone)) return false;
         const start = cellphone.substring(0, 2);
         if (start !== '09') return false;
         return cellphone.length === 10;
@@ -68,6 +67,7 @@ exports.cellphone = function (cellphone, type) {
         if (cellphone[0] === '+') {
             cellphone = cellphone.substring(1);
         }
+        if (!isNumber(cellphone)) return false;
         const code = cellphone.substring(0, 4);
         if (code !== '5939') return false;
         return cellphone.length === 12;
@@ -87,14 +87,14 @@ exports.telephone = function (telephone, type = 'simple') {
         throw new Error('El número de teléfono debe ser un string');
     }
 
-    if (!isNumber(telephone)) return false;
-
     if (type === 'simple') { // 2xxxxxxx
+        if (!isNumber(telephone)) return false;
         const start = telephone[0];
         if (start !== '2') return false;
         return telephone.length === 7;
     }
     if (type === 'code') { // 022xxxxxxxxx
+        if (!isNumber(telephone)) return false;
         const code = telephone.substring(0, 3);
         if (!PHONE_CODES.includes(code)) return false;
         return telephone.length === 9;
@@ -103,6 +103,7 @@ exports.telephone = function (telephone, type = 'simple') {
         if (telephone[0] === '+') {
             telephone = telephone.substring(1);
         }
+        if (!isNumber(telephone)) return false;
         const code = telephone.substring(0, 3);
         if (code !== '593') return false;
         const codeRegion = telephone.substring(3, 5);
@@ -144,6 +145,6 @@ exports.placaMoto = function (placa) {
 }
 
 function isNumber(value) {
-    return !isNaN(parseInt(value));
+    return /^\d+$/.test(value);
 }
 
