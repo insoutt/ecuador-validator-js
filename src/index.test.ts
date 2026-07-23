@@ -189,6 +189,19 @@ describe('Plate case-insensitivity and format', function () {
   });
 });
 
+describe('Strict plate validation', function () {
+  it('Rejects lowercase input when strict is true', function () {
+    expect(validator.placaCar('abc0123')).toBe(true);
+    expect(validator.placaCar('abc0123', true)).toBe(false);
+    expect(validator.placaCar('ABC0123', true)).toBe(true);
+    expect(validator.placaMoto('aa012e')).toBe(true);
+    expect(validator.placaMoto('aa012e', true)).toBe(false);
+    expect(validator.placaMoto('AA012E', true)).toBe(true);
+    expect(validator.placaCar('Abc0123', true)).toBe(false);
+    expect(validator.placaMoto('aA012E', true)).toBe(false);
+  });
+});
+
 describe('Phone edge-length behavior', function () {
   it('Rejects incorrect lengths and invalid region codes', function () {
     expect(validator.cellphone('09834846671')).toBe(false);
