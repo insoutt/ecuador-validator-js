@@ -2,14 +2,6 @@
   "name": "ecuador-validator",
   "version": "1.2.2",
   "description": "Validador de datos más usados en Ecuador",
-  "main": "src/index.js",
-  "types": "src/index.d.ts",
-  "files": [
-    "src"
-  ],
-  "scripts": {
-    "test": "mocha"
-  },
   "keywords": [
     "ecuador",
     "validator",
@@ -20,9 +12,32 @@
     "teléfono",
     "typescript"
   ],
-  "author": "insoutt",
+  "homepage": "https://github.com/insoutt/ecuador-validator-js",
+  "bugs": {
+    "url": "https://github.com/insoutt/ecuador-validator-js/issues"
+  },
+  "author": "Elvis Fernando (https://elvisfernando.com)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/insoutt/ecuador-validator-js.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "dist/index.js",
   "license": "MIT",
+  "scripts": {
+    "build": "tsc",
+    "ci": "npm run build && npm run check-format && npm run test",
+    "format": "prettier --write .",
+    "check-format": "prettier --check .",
+    "test": "vitest run",
+    "dev": "vitest",
+    "local-release": "changeset version && changeset publish",
+    "prepublishOnly": "npm run ci"
+  },
   "devDependencies": {
-    "mocha": "^11.7.6"
+    "typescript": "^7.0.2"
   }
 }
