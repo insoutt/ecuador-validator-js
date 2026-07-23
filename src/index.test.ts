@@ -1,0 +1,180 @@
+import { describe, it, expect } from 'vitest';
+import * as validator from './index.js';
+
+describe('Validate CI', function () {
+  it('Invalid CI', function () {
+    expect(validator.ci(1)).toBe(false);
+    expect(validator.ci('1')).toBe(false);
+    expect(validator.ci('abcedfcdsd')).toBe(false);
+    expect(validator.ci(-1709382786)).toBe(false);
+    expect(validator.ci(4009382786)).toBe(false);
+    expect(validator.ci(1000000000)).toBe(false);
+    expect(validator.ci('09109859 3')).toBe(false);
+    expect(validator.ci('1790012346')).toBe(false);
+    expect(validator.ci('1760012340')).toBe(false);
+  });
+
+  it('Valid CI', function () {
+    expect(validator.ci('3040017919')).toBe(true);
+    expect(validator.ci('0910985993')).toBe(true);
+    expect(validator.ci('1710034065')).toBe(true);
+    expect(validator.ci('2400192148')).toBe(true);
+    expect(validator.ci('3040017919')).toBe(true);
+  });
+});
+
+describe('Validate RUC', function () {
+  it('Invalid RUC', function () {
+    expect(validator.ruc(1)).toBe(false);
+    expect(validator.ruc('1')).toBe(false);
+    expect(validator.ruc('abcedfcdsd')).toBe(false);
+    expect(validator.ruc(-1709382786)).toBe(false);
+    expect(validator.ruc(4009382786)).toBe(false);
+    expect(validator.ruc(1000000000000)).toBe(false);
+    expect(validator.ruc('0013175071001')).toBe(false);
+    expect(validator.ruc('4713175071001')).toBe(false);
+    expect(validator.ruc('17131750710O1')).toBe(false);
+    expect(validator.ruc(1000000000001)).toBe(false);
+    expect(validator.ruc('1000000000002')).toBe(false);
+    expect(validator.ruc('1713175071000')).toBe(false);
+    expect(validator.ruc('1773175071001')).toBe(false);
+    expect(validator.ruc('1760012340000')).toBe(false);
+  });
+
+  it('Valid RUC', function () {
+    expect(validator.ruc('1713175071001')).toBe(true);
+    expect(validator.ruc('0791840299001')).toBe(true);
+    expect(validator.ruc('1713175071010')).toBe(true);
+  });
+});
+
+describe('Validate Cellphone', function () {
+  it('Invalid Cellphone', function () {
+    expect(validator.cellphone('984784667')).toBe(false);
+    expect(validator.cellphone('0884784667')).toBe(false);
+    expect(validator.cellphone('593084784667')).toBe(false);
+    expect(validator.cellphone('09abc45678')).toBe(false);
+    expect(validator.cellphone('09 8348466')).toBe(false);
+    expect(validator.cellphone('+0991234567')).toBe(false);
+  });
+
+  it('Valid Cellphone', function () {
+    expect(validator.cellphone('0983484667')).toBe(true);
+    expect(validator.cellphone('593984784667', 'code')).toBe(true);
+    expect(validator.cellphone('+593984784667', 'code')).toBe(true);
+  });
+});
+
+describe('Validate Placa Car', function () {
+  it('Invalid Placa Car', function () {
+    expect(validator.placaCar('PBA038')).toBe(false);
+    expect(validator.placaCar('ABC938')).toBe(false);
+    expect(validator.placaCar('DAB0389')).toBe(false);
+  });
+
+  it('Valid Placa Car', function () {
+    expect(validator.placaCar('PBA0389')).toBe(true);
+    expect(validator.placaCar('LBA3987')).toBe(true);
+    expect(validator.placaCar('ABC1234')).toBe(true);
+  });
+});
+
+describe('Validate Placa Moto', function () {
+  it('Invalid Placa Moto', function () {
+    expect(validator.placaMoto('PBA038')).toBe(false);
+    expect(validator.placaMoto('ABC938')).toBe(false);
+    expect(validator.placaMoto('DA039E')).toBe(false);
+    expect(validator.placaMoto('AA0394')).toBe(false);
+    expect(validator.placaMoto('LA0394')).toBe(false);
+    expect(validator.placaMoto('A20394')).toBe(false);
+    expect(validator.placaMoto('A2039E')).toBe(false);
+  });
+
+  it('Valid Placa Moto', function () {
+    expect(validator.placaMoto('AA049E')).toBe(true);
+    expect(validator.placaMoto('LA049E')).toBe(true);
+    expect(validator.placaMoto('PA049E')).toBe(true);
+  });
+});
+
+describe('Validate Telephone', function () {
+  it('Invalid Telephone', function () {
+    expect(validator.telephone('28947980')).toBe(false);
+    expect(validator.telephone('98947980')).toBe(false);
+    expect(validator.telephone('02947980')).toBe(false);
+    expect(validator.telephone('2I947980')).toBe(false);
+    expect(validator.telephone('2895741', 'code')).toBe(false);
+    expect(validator.telephone('022895741', 'simple')).toBe(false);
+    expect(validator.telephone('+59322895741', 'simple')).toBe(false);
+    expect(validator.telephone('59322895741', 'simple')).toBe(false);
+    expect(validator.telephone('2I94798')).toBe(false);
+    expect(validator.telephone('+2895741')).toBe(false);
+  });
+
+  it('Valid Telephone', function () {
+    expect(validator.telephone('2895741')).toBe(true);
+    expect(validator.telephone('2895741', 'simple')).toBe(true);
+    expect(validator.telephone('022895741', 'code')).toBe(true);
+    expect(validator.telephone('+59322895741', 'international')).toBe(true);
+    expect(validator.telephone('59322895741', 'international')).toBe(true);
+  });
+});
+
+describe('Throws on invalid input type', function () {
+  it('Throws on non-string/non-number input', function () {
+    expect(() => validator.ci(null as unknown as string)).toThrow(Error);
+    expect(() => validator.ci(undefined as unknown as string)).toThrow(Error);
+    expect(() => validator.ci({} as unknown as string)).toThrow(Error);
+    expect(() => validator.ruc(null as unknown as string)).toThrow(Error);
+    expect(() => validator.cellphone(null as unknown as string)).toThrow(Error);
+    expect(() =>
+      validator.cellphone(
+        '0999999999',
+        'badtype' as unknown as 'simple' | 'code',
+      ),
+    ).toThrow(Error);
+    expect(() => validator.telephone(null as unknown as string)).toThrow(Error);
+    expect(() =>
+      validator.telephone(
+        '2895741',
+        'badtype' as unknown as 'simple' | 'code' | 'international',
+      ),
+    ).toThrow(Error);
+    expect(() => validator.placaCar(null as unknown as string)).toThrow(Error);
+    expect(() => validator.placaCar(1234567 as unknown as string)).toThrow(
+      Error,
+    );
+    expect(() => validator.placaMoto(null as unknown as string)).toThrow(Error);
+    expect(() => validator.placaMoto(123456 as unknown as string)).toThrow(
+      Error,
+    );
+  });
+});
+
+describe('Number input coercion', function () {
+  it('Coerces number input to string', function () {
+    expect(validator.ci(3040017919)).toBe(true);
+    expect(validator.ruc(1713175071001)).toBe(true);
+    expect(validator.cellphone(983484667)).toBe(false);
+    expect(validator.telephone(2895741)).toBe(true);
+  });
+});
+
+describe('Plate case-insensitivity and format', function () {
+  it('Accepts lowercase and rejects malformed plates', function () {
+    expect(validator.placaCar('pba0389')).toBe(true);
+    expect(validator.placaMoto('aa049e')).toBe(true);
+    expect(validator.placaCar('PBA-389')).toBe(false);
+    expect(validator.placaCar('1BA0389')).toBe(false);
+  });
+});
+
+describe('Phone edge-length behavior', function () {
+  it('Rejects incorrect lengths and invalid region codes', function () {
+    expect(validator.cellphone('09834846671')).toBe(false);
+    expect(validator.cellphone('+59398478466', 'code')).toBe(false);
+    expect(validator.telephone('28957411')).toBe(false);
+    expect(validator.telephone('082895741', 'code')).toBe(false);
+    expect(validator.telephone('+59382895741', 'international')).toBe(false);
+  });
+});
