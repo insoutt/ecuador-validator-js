@@ -76,8 +76,6 @@ validator.ruc('1760012340000'); // false — entidad pública con establecimient
 
 **¿Por qué no se aplica el algoritmo módulo 11?** El SRI cambió la generación de RUC para sociedades y personas naturales extranjeras (oficio Nro. SRI-NAC-SGD-2020-0092-O del 6 de julio de 2020) y, mediante comunicado del 20 de octubre de 2021, aclaró que el dígito verificador módulo 11 ya no se aplica cuando el número secuencial supera los 6 dígitos, recomendando expresamente **no aplicar la validación módulo 11** para no rechazar RUCs válidos. Además, no existe normativa que exija la validación algorítmica del RUC. Por eso este paquete valida la estructura y, en el caso de personas naturales, el dígito verificador de la cédula (que sí sigue vigente).
 
-Para verificar que un RUC **existe y está activo**, usa los servicios web del SRI o la consulta pública en [www.sri.gob.ec](https://www.sri.gob.ec).
-
 ### Celular — `cellphone()`
 
 Valida números de celular ecuatorianos. Dos formatos según el segundo parámetro (`'simple'` por defecto):

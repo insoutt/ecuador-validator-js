@@ -44,7 +44,27 @@ describe('Validate RUC', function () {
   it('Valid RUC', function () {
     expect(validator.ruc('1713175071001')).toBe(true);
     expect(validator.ruc('0791840299001')).toBe(true);
-    expect(validator.ruc('1713175071010')).toBe(true);
+    expect(validator.ruc('0993366721001')).toBe(true);
+    expect(validator.ruc('0993366551001')).toBe(true);
+    expect(validator.ruc('1793189551001')).toBe(true);
+    expect(validator.ruc('1793189543001')).toBe(true);
+    expect(validator.ruc('0993366570001')).toBe(true);
+    expect(validator.ruc('1793189537001')).toBe(true);
+    expect(validator.ruc('1793189538001')).toBe(true);
+    expect(validator.ruc('1793189552001')).toBe(true);
+    expect(validator.ruc('1793189544001')).toBe(true);
+    expect(validator.ruc('1793189546001')).toBe(true);
+    expect(validator.ruc('1793189549001')).toBe(true);
+    expect(validator.ruc('0993366563001')).toBe(true);
+    expect(validator.ruc('0691784262001')).toBe(true);
+    expect(validator.ruc('0993366554001')).toBe(true);
+    expect(validator.ruc('0195088608001')).toBe(true);
+    expect(validator.ruc('0993366556001')).toBe(true);
+    expect(validator.ruc('0993366559001')).toBe(true);
+    expect(validator.ruc('1291789518001')).toBe(true);
+    expect(validator.ruc('0993366568001')).toBe(true);
+    expect(validator.ruc('0993366553001')).toBe(true);
+    expect(validator.ruc('1793189536001')).toBe(true);
   });
 });
 
