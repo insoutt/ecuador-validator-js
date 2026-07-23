@@ -1,5 +1,11 @@
 # ecuador-validator
 
+## 2.1.0
+
+### Minor Changes
+
+- ecda00f: placaCar y placaMoto aceptan un segundo parámetro opcional `strict` (por defecto `false`); con `strict: true` se rechazan placas en minúsculas.
+
 ## 2.0.0
 
 ### Major Changes
