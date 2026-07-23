@@ -15,7 +15,9 @@ describe('Validate CI', function () {
         assert.equal(validator.ci('3040017919'), true);
         assert.equal(validator.ci('0910985993'), true);
         assert.equal(validator.ci('1710034065'), true);
+        assert.equal(validator.ci('2400192148'), true);
         assert.equal(validator.ci('3040017919'), true);
+        
     });
 });
 
