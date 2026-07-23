@@ -33,10 +33,10 @@ This package is ESM-only as of v2.0.0. CommonJS `require('ecuador-validator')` w
 Validator is available with the following methods:
 
 ```ts
-validator.ci(ci: string): boolean;
-validator.ruc(ruc: string): boolean;
-validator.cellphone(cellphone: string, type?: 'simple' | 'code'): boolean;
-validator.telephone(telephone: string, type?: 'simple' | 'code' | 'international'): boolean;
+validator.ci(ci: string | number): boolean;
+validator.ruc(ruc: string | number): boolean;
+validator.cellphone(cellphone: string | number, type?: 'simple' | 'code'): boolean;
+validator.telephone(telephone: string | number, type?: 'simple' | 'code' | 'international'): boolean;
 validator.placaCar(placa: string): boolean;
 validator.placaMoto(placa: string): boolean;
 ```
