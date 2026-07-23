@@ -10,6 +10,8 @@ describe('Validate CI', function () {
         assert.equal(validator.ci(4009382786), false);
         assert.equal(validator.ci(1000000000), false);
         assert.equal(validator.ci('09109859 3'), false);
+        assert.equal(validator.ci('1790012346'), false);
+        assert.equal(validator.ci('1760012340'), false);
     });
 
     it('Valid CI', function () {

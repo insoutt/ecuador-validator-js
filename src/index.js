@@ -20,6 +20,9 @@ exports.ci = function (ci) {
     const code = parseInt(ci.substring(0, 2));
     if (code <= 0 || (code >= 25 && code !== 30)) return false;
 
+    const thirdDigit = parseInt(ci[2]);
+    if (thirdDigit > 5) return false;
+
     const digits = ci.split('').map(Number);
     const verifier = digits.pop();
 
