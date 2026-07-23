@@ -38,6 +38,7 @@
     "prepublishOnly": "npm run ci"
   },
   "devDependencies": {
+    "prettier": "^3.9.6",
     "typescript": "^7.0.2"
   }
 }

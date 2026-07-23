@@ -11,22 +11,29 @@
 ## Getting Started
 
 ### Installation
+
 Install the package with npm:
+
 ```bash
 npm install ecuador-validator
 ```
 
 You can import the validator in your project with the following code:
+
 ```js
 const validator = require('ecuador-validator');
 ```
+
 Or with ES6:
+
 ```js
 import validator from 'ecuador-validator';
 ```
 
 ## Usage
+
 Validator is available with the following methods:
+
 ```ts
 validator.ci(ci: string): boolean;
 validator.ruc(ruc: string): boolean;
@@ -35,7 +42,9 @@ validator.telephone(telephone: string, type?: 'simple' | 'code' | 'international
 validator.placaCar(placa: string): boolean;
 validator.placaMoto(placa: string): boolean;
 ```
+
 And you can use it like this:
+
 ```js
 validator.ci('1710034065'); // true
 validator.ruc('1713175071001'); // true
@@ -63,6 +72,7 @@ validator.placaMoto('AA012E'); // true
    npm install
    ```
 3. Edit the `index.js` file
+
 ### Running Tests
 
 To run tests, run the following command
@@ -72,6 +82,7 @@ To run tests, run the following command
 ```
 
 <!-- CONTACT -->
+
 ## Contact
 
 Elvis Fernando - [@insoutt](https://twitter.com/insoutt) - [Website](https://elvisfernando.com)

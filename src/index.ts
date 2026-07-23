@@ -1,10 +1,30 @@
 const PLACA_CODES = [
-  'A', 'B', 'C', 'E', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N',
-  'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z',
+  'A',
+  'B',
+  'C',
+  'E',
+  'G',
+  'H',
+  'I',
+  'J',
+  'K',
+  'L',
+  'M',
+  'N',
+  'O',
+  'P',
+  'Q',
+  'R',
+  'S',
+  'T',
+  'U',
+  'V',
+  'W',
+  'X',
+  'Y',
+  'Z',
 ];
-const PHONE_CODES = [
-  '022', '032', '042', '052', '062', '072',
-];
+const PHONE_CODES = ['022', '032', '042', '052', '062', '072'];
 
 export function ci(ci: string | number): boolean {
   if (typeof ci === 'number') {
@@ -28,8 +48,14 @@ export function ci(ci: string | number): boolean {
   const verifier = digits.pop();
   if (verifier === undefined) return false;
 
-  const calculated = digits.reduce(
-    (previous, current, index) => previous - (current * (2 - index % 2)) % 9 - (current === 9 ? 1 : 0) * 9, 1000) % 10;
+  const calculated =
+    digits.reduce(
+      (previous, current, index) =>
+        previous -
+        ((current * (2 - (index % 2))) % 9) -
+        (current === 9 ? 1 : 0) * 9,
+      1000,
+    ) % 10;
   return calculated === verifier;
 }
 
@@ -50,21 +76,26 @@ export function ruc(ruc: string | number): boolean {
   if (thirdDigitChar === undefined) return false;
   const thirdDigit = parseInt(thirdDigitChar);
 
-  if (thirdDigit <= 5) { // persona natural: cédula + establecimiento
+  if (thirdDigit <= 5) {
+    // persona natural: cédula + establecimiento
     if (!ci(ruc.substring(0, 10))) return false;
     return ruc.substring(10, 13) !== '000';
   }
-  if (thirdDigit === 6) { // entidad pública
+  if (thirdDigit === 6) {
+    // entidad pública
     return ruc.substring(9, 13) !== '0000';
   }
-  if (thirdDigit === 9) { // persona jurídica / extranjera
+  if (thirdDigit === 9) {
+    // persona jurídica / extranjera
     return ruc.substring(10, 13) !== '000';
   }
   return false; // tercer dígito 7 u 8: no existe
 }
 
-export function cellphone(cellphone: string | number, type?: 'simple' | 'code'): boolean {
-
+export function cellphone(
+  cellphone: string | number,
+  type?: 'simple' | 'code',
+): boolean {
   type = type || 'simple';
 
   if (typeof cellphone === 'number') {
@@ -74,13 +105,15 @@ export function cellphone(cellphone: string | number, type?: 'simple' | 'code'):
     throw new Error('El número de celular debe ser un string');
   }
 
-  if (type === 'simple') { // 09xxxxxxxx
+  if (type === 'simple') {
+    // 09xxxxxxxx
     if (!isNumber(cellphone)) return false;
     const start = cellphone.substring(0, 2);
     if (start !== '09') return false;
     return cellphone.length === 10;
   }
-  if (type === 'code') { // 5939xxxxxxxxx | +5939xxxxxxxxx
+  if (type === 'code') {
+    // 5939xxxxxxxxx | +5939xxxxxxxxx
     if (cellphone[0] === '+') {
       cellphone = cellphone.substring(1);
     }
@@ -90,11 +123,15 @@ export function cellphone(cellphone: string | number, type?: 'simple' | 'code'):
     return cellphone.length === 12;
   }
 
-  throw new Error('El tipo de celular no es válido, se aceptan los valores: simple, code');
+  throw new Error(
+    'El tipo de celular no es válido, se aceptan los valores: simple, code',
+  );
 }
 
-export function telephone(telephone: string | number, type?: 'simple' | 'code' | 'international'): boolean {
-
+export function telephone(
+  telephone: string | number,
+  type?: 'simple' | 'code' | 'international',
+): boolean {
   type = type || 'simple';
 
   if (typeof telephone === 'number') {
@@ -104,19 +141,22 @@ export function telephone(telephone: string | number, type?: 'simple' | 'code' |
     throw new Error('El número de teléfono debe ser un string');
   }
 
-  if (type === 'simple') { // 2xxxxxxx
+  if (type === 'simple') {
+    // 2xxxxxxx
     if (!isNumber(telephone)) return false;
     const start = telephone[0];
     if (start !== '2') return false;
     return telephone.length === 7;
   }
-  if (type === 'code') { // 022xxxxxxxxx
+  if (type === 'code') {
+    // 022xxxxxxxxx
     if (!isNumber(telephone)) return false;
     const code = telephone.substring(0, 3);
     if (!PHONE_CODES.includes(code)) return false;
     return telephone.length === 9;
   }
-  if (type === 'international') { // +59322xxxxxxxxx
+  if (type === 'international') {
+    // +59322xxxxxxxxx
     if (telephone[0] === '+') {
       telephone = telephone.substring(1);
     }
@@ -128,7 +168,9 @@ export function telephone(telephone: string | number, type?: 'simple' | 'code' |
     return telephone.length === 11;
   }
 
-  throw new Error('El tipo de teléfono no es válido, se aceptan los valores: simple, code, international');
+  throw new Error(
+    'El tipo de teléfono no es válido, se aceptan los valores: simple, code, international',
+  );
 }
 
 export function placaCar(placa: string): boolean {
