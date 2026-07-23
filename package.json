@@ -22,6 +22,6 @@
   "author": "insoutt",
   "license": "MIT",
   "devDependencies": {
-    "mocha": "^10.1.0"
+    "mocha": "^11.7.6"
   }
 }
