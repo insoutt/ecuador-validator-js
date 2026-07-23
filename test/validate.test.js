@@ -108,3 +108,48 @@ describe('Validate Telephone', function () {
         assert.equal(validator.telephone('59322895741', 'international'), true);
     });
 });
+
+describe('Throws on invalid input type', function () {
+    it('Throws on non-string/non-number input', function () {
+        assert.throws(() => validator.ci(null), Error);
+        assert.throws(() => validator.ci(undefined), Error);
+        assert.throws(() => validator.ci({}), Error);
+        assert.throws(() => validator.ruc(null), Error);
+        assert.throws(() => validator.cellphone(null), Error);
+        assert.throws(() => validator.cellphone('0999999999', 'badtype'), Error);
+        assert.throws(() => validator.telephone(null), Error);
+        assert.throws(() => validator.telephone('2895741', 'badtype'), Error);
+        assert.throws(() => validator.placaCar(null), Error);
+        assert.throws(() => validator.placaCar(1234567), Error);
+        assert.throws(() => validator.placaMoto(null), Error);
+        assert.throws(() => validator.placaMoto(123456), Error);
+    });
+});
+
+describe('Number input coercion', function () {
+    it('Coerces number input to string', function () {
+        assert.equal(validator.ci(3040017919), true);
+        assert.equal(validator.ruc(1713175071001), true);
+        assert.equal(validator.cellphone(983484667), false);
+        assert.equal(validator.telephone(2895741), true);
+    });
+});
+
+describe('Plate case-insensitivity and format', function () {
+    it('Accepts lowercase and rejects malformed plates', function () {
+        assert.equal(validator.placaCar('pba0389'), true);
+        assert.equal(validator.placaMoto('aa049e'), true);
+        assert.equal(validator.placaCar('PBA-389'), false);
+        assert.equal(validator.placaCar('1BA0389'), false);
+    });
+});
+
+describe('Phone edge-length behavior', function () {
+    it('Rejects incorrect lengths and invalid region codes', function () {
+        assert.equal(validator.cellphone('09834846671'), false);
+        assert.equal(validator.cellphone('+59398478466', 'code'), false);
+        assert.equal(validator.telephone('28957411'), false);
+        assert.equal(validator.telephone('082895741', 'code'), false);
+        assert.equal(validator.telephone('+59382895741', 'international'), false);
+    });
+});
