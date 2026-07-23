@@ -35,14 +35,18 @@ describe('Validate RUC', function () {
         assert.equal(validator.ruc('0013175071001'), false);
         assert.equal(validator.ruc('4713175071001'), false);
         assert.equal(validator.ruc('17131750710O1'), false);
+        assert.equal(validator.ruc(1000000000001), false);
+        assert.equal(validator.ruc('1000000000002'), false);
+        assert.equal(validator.ruc('1713175071000'), false);
+        assert.equal(validator.ruc('1773175071001'), false);
+        assert.equal(validator.ruc('1760012340000'), false);
 
     });
 
     it('Valid RUC', function () {
-        assert.equal(validator.ruc(1000000000001), true);
-        assert.equal(validator.ruc('1000000000002'), true);
         assert.equal(validator.ruc('1713175071001'), true);
         assert.equal(validator.ruc('0791840299001'), true);
+        assert.equal(validator.ruc('1713175071010'), true);
     });
 });
 
