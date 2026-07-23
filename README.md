@@ -37,8 +37,8 @@ validator.ci(ci: string | number): boolean;
 validator.ruc(ruc: string | number): boolean;
 validator.cellphone(cellphone: string | number, type?: 'simple' | 'code'): boolean;
 validator.telephone(telephone: string | number, type?: 'simple' | 'code' | 'international'): boolean;
-validator.placaCar(placa: string): boolean;
-validator.placaMoto(placa: string): boolean;
+validator.placaCar(placa: string, strict?: boolean): boolean;
+validator.placaMoto(placa: string, strict?: boolean): boolean;
 ```
 
 Todos los métodos aceptan `string` (recomendado) y, salvo las placas, también `number`. Ojo: un `number` pierde los ceros iniciales (`ci(0910985993)` se convierte en `'910985993'`), así que usa siempre `string` para valores que empiezan con cero. Cualquier otro tipo de dato lanza un `Error`.
@@ -111,24 +111,28 @@ validator.telephone('2123456', 'code'); // false — falta el código de área
 
 ### Placa de vehículo — `placaCar()`
 
-Valida placas de vehículos: 3 letras + 4 dígitos, sin guion. La primera letra debe corresponder a una provincia (no se usan `D` ni `F`). No distingue mayúsculas de minúsculas.
+Valida placas de vehículos: 3 letras + 4 dígitos, sin guion. La primera letra debe corresponder a una provincia (no se usan `D` ni `F`). Acepta un segundo parámetro opcional `strict` (por defecto `false`). En modo normal no distingue mayúsculas de minúsculas; con `strict: true` solo se aceptan mayúsculas.
 
 ```js
 validator.placaCar('ABC0123'); // true
 validator.placaCar('abc0123'); // true — acepta minúsculas
 validator.placaCar('ABC-123'); // false — no se acepta el guion
 validator.placaCar('DAB0389'); // false — D no es un código de provincia
+validator.placaCar('abc0123', true); // false — strict solo acepta mayúsculas
+validator.placaCar('ABC0123', true); // true
 ```
 
 ### Placa de moto — `placaMoto()`
 
-Valida placas de motos: 2 letras + 3 dígitos + 1 letra. La primera letra debe corresponder a una provincia. No distingue mayúsculas de minúsculas.
+Valida placas de motos: 2 letras + 3 dígitos + 1 letra. La primera letra debe corresponder a una provincia. Acepta un segundo parámetro opcional `strict` (por defecto `false`). En modo normal no distingue mayúsculas de minúsculas; con `strict: true` solo se aceptan mayúsculas.
 
 ```js
 validator.placaMoto('AA012E'); // true
 validator.placaMoto('aa012e'); // true — acepta minúsculas
 validator.placaMoto('AA0123'); // false — formato incorrecto
 validator.placaMoto('DA039E'); // false — D no es un código de provincia
+validator.placaMoto('aa012e', true); // false — strict solo acepta mayúsculas
+validator.placaMoto('AA012E', true); // true
 ```
 
 ## Ejecutar localmente

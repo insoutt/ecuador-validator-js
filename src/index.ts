@@ -173,12 +173,13 @@ export function telephone(
   );
 }
 
-export function placaCar(placa: string): boolean {
+export function placaCar(placa: string, strict = false): boolean {
   if (typeof placa !== 'string') {
     throw new Error('El número de placa debe ser un string');
   }
 
   if (placa.length !== 7) return false;
+  if (strict && placa !== placa.toLocaleUpperCase()) return false;
 
   placa = placa.toLocaleUpperCase();
 
@@ -188,12 +189,13 @@ export function placaCar(placa: string): boolean {
   return placa.search(/^[a-z]{3}[0-9]{4}$/i) !== -1;
 }
 
-export function placaMoto(placa: string): boolean {
+export function placaMoto(placa: string, strict = false): boolean {
   if (typeof placa !== 'string') {
     throw new Error('El número de placa debe ser un string');
   }
 
   if (placa.length !== 6) return false;
+  if (strict && placa !== placa.toLocaleUpperCase()) return false;
 
   placa = placa.toLocaleUpperCase();
   const code = placa[0];
