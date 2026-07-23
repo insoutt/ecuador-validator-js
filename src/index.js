@@ -86,7 +86,7 @@ exports.cellphone = function (cellphone, type) {
         return cellphone.length === 12;
     }
 
-    throw new Error('El tipo de celular no es válido, se aceptan los valores: simple, code, full');
+    throw new Error('El tipo de celular no es válido, se aceptan los valores: simple, code');
 }
 
 exports.telephone = function (telephone, type = 'simple') {

@@ -16,8 +16,6 @@ Install the package with npm:
 npm install ecuador-validator
 ```
 
-## Getting Started
-
 You can import the validator in your project with the following code:
 ```js
 const validator = require('ecuador-validator');
@@ -39,8 +37,8 @@ validator.placaMoto(placa: string): boolean;
 ```
 And you can use it like this:
 ```js
-validator.cedula('1723456789'); // true
-validator.ruc('1723456789001'); // true
+validator.ci('1710034065'); // true
+validator.ruc('1713175071001'); // true
 validator.cellphone('0991234567'); // true, type is simple by default
 validator.cellphone('0991234567', 'code'); // false
 validator.cellphone('+593991234567', 'code'); // true
