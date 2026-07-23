@@ -21,14 +21,12 @@ npm install ecuador-validator
 You can import the validator in your project with the following code:
 
 ```js
-const validator = require('ecuador-validator');
+import * as validator from 'ecuador-validator';
+// or import only what you need:
+import { ci, ruc } from 'ecuador-validator';
 ```
 
-Or with ES6:
-
-```js
-import validator from 'ecuador-validator';
-```
+This package is ESM-only as of v2.0.0. CommonJS `require('ecuador-validator')` works on Node.js 20.19+ / 22.12+ (native `require()` of ES modules); older Node versions must stay on v1.x.
 
 ## Usage
 
@@ -71,7 +69,7 @@ validator.placaMoto('AA012E'); // true
    ```sh
    npm install
    ```
-3. Edit the `index.js` file
+3. Edit the `src/index.ts` file
 
 ### Running Tests
 
