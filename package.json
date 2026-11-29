@@ -1,7 +1,7 @@
 {
   "name": "ecuador-validator",
   "version": "2.1.0",
-  "description": "Validador de datos más usados en Ecuador",
+  "description": "Validar cédula, RUC, celular, teléfono y placas de Ecuador en JavaScript y TypeScript",
   "keywords": [
     "ecuador",
     "validator",
@@ -10,7 +10,20 @@
     "celular",
     "validador",
     "teléfono",
-    "typescript"
+    "typescript",
+    "cedula",
+    "telefono",
+    "placa",
+    "placas",
+    "matricula",
+    "cedula-ecuatoriana",
+    "ruc-ecuador",
+    "sri",
+    "identificacion",
+    "validacion",
+    "validation",
+    "nodejs",
+    "javascript"
   ],
   "homepage": "https://github.com/insoutt/ecuador-validator-js",
   "bugs": {

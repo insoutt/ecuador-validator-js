@@ -1,12 +1,28 @@
 <a name="readme-top"></a>
 <div align="center">
-  <img src="assets/logo.jpg" alt="logo" height="auto" />
-  <h1>Ecuador Validator Javascript</h1>
+  <img src="assets/logo.jpg" alt="Ecuador Validator - validar cédula, RUC y placas de Ecuador" height="auto" />
+  <h1>Ecuador Validator: validar cédula, RUC, celular y placas de Ecuador en JavaScript</h1>
+
+  <p>
+    <a href="https://www.npmjs.com/package/ecuador-validator"><img src="https://img.shields.io/npm/v/ecuador-validator" alt="Versión en npm" /></a>
+    <a href="https://www.npmjs.com/package/ecuador-validator"><img src="https://img.shields.io/npm/dw/ecuador-validator" alt="Descargas semanales en npm" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/npm/l/ecuador-validator" alt="Licencia" /></a>
+  </p>
 
   <p>
     Paquete de JavaScript para validar datos de la cédula, RUC, celular, teléfono, placas y más datos de Ecuador.
   </p>
 </div>
+
+Valida la **cédula ecuatoriana** (código de provincia y dígito verificador), el **RUC** de personas naturales, entidades públicas y sociedades privadas o extranjeras, números de **celular** y de **teléfono convencional**, y **placas** de autos, motos, diplomáticas, de internación temporal y de Fuerzas Armadas. Funciona en Node.js y en el navegador, incluye tipos de TypeScript y no tiene dependencias.
+
+## In English
+
+Ecuador ID (cédula), RUC (tax ID), phone number and license plate validator for JavaScript and TypeScript. Zero dependencies, ships its own type definitions, ESM only.
+
+```bash
+npm install ecuador-validator
+```
 
 ## Comenzando
 
@@ -47,7 +63,7 @@ validator.placa(placa: string, strict?: boolean): boolean;
 
 Todos los métodos aceptan `string` (recomendado) y, salvo las placas, también `number`. Ojo: un `number` pierde los ceros iniciales (`ci(0910985993)` se convierte en `'910985993'`), así que usa siempre `string` para valores que empiezan con cero. Cualquier otro tipo de dato lanza un `Error`. Los métodos de placas solo aceptan caracteres ASCII: una placa con letras como `ı`, `ñ` o `á` devuelve `false`, y el resultado no depende del idioma configurado en el entorno.
 
-### Cédula — `ci()`
+### Validar cédula ecuatoriana — `ci()`
 
 Valida una cédula de identidad ecuatoriana: 10 dígitos, código de provincia válido (01–24, o 30 para registrados en el exterior), tercer dígito entre 0 y 5 (las personas naturales nunca usan 6–9) y dígito verificador módulo 10.
 
@@ -59,7 +75,7 @@ validator.ci('1710034060'); // false — dígito verificador incorrecto
 validator.ci('123'); // false — longitud inválida
 ```
 
-### RUC — `ruc()`
+### Validar RUC — `ruc()`
 
 Valida el **formato** del RUC (13 dígitos), no su existencia en el registro del SRI:
 
@@ -80,7 +96,7 @@ validator.ruc('1760012340000'); // false — entidad pública con establecimient
 
 **¿Por qué no se aplica el algoritmo módulo 11?** El SRI cambió la generación de RUC para sociedades y personas naturales extranjeras (oficio Nro. SRI-NAC-SGD-2020-0092-O del 6 de julio de 2020) y, mediante comunicado del 20 de octubre de 2021, aclaró que el dígito verificador módulo 11 ya no se aplica cuando el número secuencial supera los 6 dígitos, recomendando expresamente **no aplicar la validación módulo 11** para no rechazar RUCs válidos. Además, no existe normativa que exija la validación algorítmica del RUC. Por eso este paquete valida la estructura y, en el caso de personas naturales, el dígito verificador de la cédula (que sí sigue vigente).
 
-### Celular — `cellphone()`
+### Validar número de celular — `cellphone()`
 
 Valida números de celular ecuatorianos. Dos formatos según el segundo parámetro (`'simple'` por defecto):
 
@@ -95,7 +111,7 @@ validator.cellphone('593991234567', 'code'); // true — el + es opcional
 validator.cellphone('0991234567', 'code'); // false — formato 'simple' con tipo 'code'
 ```
 
-### Teléfono — `telephone()`
+### Validar teléfono convencional — `telephone()`
 
 Valida teléfonos fijos. Tres formatos según el segundo parámetro (`'simple'` por defecto):
 
@@ -111,7 +127,7 @@ validator.telephone('59322123456', 'international'); // true — el + es opciona
 validator.telephone('2123456', 'code'); // false — falta el código de área
 ```
 
-### Placa de vehículo — `placaCar()`
+### Validar placa de vehículo — `placaCar()`
 
 Valida placas de vehículos: 3 letras + 4 dígitos, sin guion. La primera letra debe corresponder a una provincia (no se usan `D` ni `F`). Acepta un segundo parámetro opcional `strict` (por defecto `false`). En modo normal no distingue mayúsculas de minúsculas; con `strict: true` solo se aceptan mayúsculas.
 
@@ -124,7 +140,7 @@ validator.placaCar('abc0123', true); // false — strict solo acepta mayúsculas
 validator.placaCar('ABC0123', true); // true
 ```
 
-### Placa de moto — `placaMoto()`
+### Validar placa de moto — `placaMoto()`
 
 Valida placas de motos: 2 letras + 3 dígitos + 1 letra. La primera letra debe corresponder a una provincia. Acepta un segundo parámetro opcional `strict` (por defecto `false`). En modo normal no distingue mayúsculas de minúsculas; con `strict: true` solo se aceptan mayúsculas.
 
@@ -137,7 +153,7 @@ validator.placaMoto('aa012e', true); // false — strict solo acepta mayúsculas
 validator.placaMoto('AA012E', true); // true
 ```
 
-### Placa diplomática — `placaDiplomatica()`
+### Validar placa diplomática — `placaDiplomatica()`
 
 Valida placas diplomáticas y de organismos: prefijo `CC` (Cuerpo Consular), `CD` (Cuerpo Diplomático), `OI` (Organismo Internacional) o `AT` (Asistencia Técnica) + 4 dígitos, sin guion. Acepta un segundo parámetro opcional `strict` (por defecto `false`). En modo normal no distingue mayúsculas de minúsculas; con `strict: true` solo se aceptan mayúsculas.
 
@@ -150,7 +166,7 @@ validator.placaDiplomatica('cd0012', true); // false — strict solo acepta may�
 validator.placaDiplomatica('CD0012', true); // true
 ```
 
-### Placa de internación temporal — `placaTemporal()`
+### Validar placa de internación temporal — `placaTemporal()`
 
 Valida placas de internación temporal: prefijo `IT` + 4 dígitos, sin guion. Acepta un segundo parámetro opcional `strict` (por defecto `false`). En modo normal no distingue mayúsculas de minúsculas; con `strict: true` solo se aceptan mayúsculas.
 
@@ -163,7 +179,7 @@ validator.placaTemporal('it0654', true); // false — strict solo acepta mayúsc
 validator.placaTemporal('IT0654', true); // true
 ```
 
-### Placa de Fuerzas Armadas — `placaFuerzasArmadas()`
+### Validar placa de Fuerzas Armadas — `placaFuerzasArmadas()`
 
 Valida placas de las Fuerzas Armadas: `F` + `T` (Ejército) o `N` (Armada) + una letra, o `FAE` (Fuerza Aérea), seguido de 4 dígitos, sin guion. Acepta un segundo parámetro opcional `strict` (por defecto `false`). En modo normal no distingue mayúsculas de minúsculas; con `strict: true` solo se aceptan mayúsculas.
 
@@ -179,7 +195,7 @@ validator.placaFuerzasArmadas('fta1234', true); // false — strict solo acepta 
 validator.placaFuerzasArmadas('FTA1234', true); // true
 ```
 
-### Cualquier placa — `placa()`
+### Validar cualquier placa — `placa()`
 
 Valida una placa de cualquier tipo: auto, moto, diplomática, de internación temporal o de Fuerzas Armadas. Acepta un segundo parámetro opcional `strict` (por defecto `false`). En modo normal no distingue mayúsculas de minúsculas; con `strict: true` solo se aceptan mayúsculas.
 
@@ -191,6 +207,97 @@ validator.placa('IT0654'); // true — internación temporal
 validator.placa('FAE1234'); // true — Fuerzas Armadas
 validator.placa('PBA-0389'); // false — no se acepta el guion
 validator.placa('pba0389', true); // false — strict solo acepta mayúsculas
+```
+
+## Preguntas frecuentes
+
+### ¿Cómo se valida una cédula ecuatoriana?
+
+`ci()` comprueba cuatro cosas:
+
+1. Tiene exactamente 10 dígitos.
+2. Los dos primeros dígitos son un código de provincia válido: del `01` al `24`, o `30` para ecuatorianos registrados en el exterior.
+3. El tercer dígito está entre 0 y 5.
+4. El último dígito es el verificador (módulo 10): los 9 primeros dígitos se multiplican alternadamente por 2 y por 1; a cada producto mayor que 9 se le resta 9; se suman los resultados y el verificador es lo que falta para llegar a la siguiente decena (`0` si la suma ya es múltiplo de 10).
+
+Por ejemplo, para `1710034065` la suma es 25, así que el verificador es 5.
+
+### ¿Cómo se valida un RUC?
+
+`ruc()` valida el formato: 13 dígitos y un código de provincia válido. Según el tercer dígito:
+
+- **0–5 (persona natural)**: los 10 primeros dígitos deben ser una cédula válida y los 3 últimos no pueden ser `000`.
+- **6 (entidad pública)**: los 4 últimos dígitos no pueden ser `0000`.
+- **9 (sociedad privada o extranjera)**: los 3 últimos dígitos no pueden ser `000`.
+- **7 u 8**: siempre inválido.
+
+No aplica el módulo 11 ni consulta al SRI si el RUC existe (ver [por qué](#validar-ruc--ruc)).
+
+### Formatos de placas en Ecuador
+
+| Tipo                 | Formato                                                              | Ejemplo   | Método                  |
+| -------------------- | -------------------------------------------------------------------- | --------- | ----------------------- |
+| Auto                 | 3 letras + 4 dígitos; la primera letra no puede ser D ni F           | `PBA0389` | `placaCar()`            |
+| Moto                 | 2 letras + 3 dígitos + 1 letra; la primera letra no puede ser D ni F | `AA012E`  | `placaMoto()`           |
+| Diplomática          | `CC`, `CD`, `OI` o `AT` + 4 dígitos                                  | `CD0012`  | `placaDiplomatica()`    |
+| Internación temporal | `IT` + 4 dígitos                                                     | `IT0654`  | `placaTemporal()`       |
+| Fuerzas Armadas      | `FT` o `FN` + 1 letra + 4 dígitos, o `FAE` + 4 dígitos               | `FTA1234` | `placaFuerzasArmadas()` |
+
+Todas se escriben sin guion. `placa()` acepta cualquiera de estos formatos.
+
+## Ejemplos
+
+### Formulario en React
+
+```jsx
+import { useState } from 'react';
+import { ci } from 'ecuador-validator';
+
+export function CedulaInput() {
+  const [cedula, setCedula] = useState('');
+  const invalida = cedula.length > 0 && !ci(cedula);
+
+  return (
+    <label>
+      Cédula
+      <input value={cedula} onChange={(e) => setCedula(e.target.value)} />
+      {invalida && <span>Cédula inválida</span>}
+    </label>
+  );
+}
+```
+
+### Esquema con Zod
+
+```ts
+import { z } from 'zod';
+import { ci, ruc } from 'ecuador-validator';
+
+const clienteSchema = z.object({
+  cedula: z.string().refine(ci, { message: 'Cédula inválida' }),
+  ruc: z.string().refine(ruc, { message: 'RUC inválido' }),
+});
+```
+
+### Validar una petición en Express
+
+```js
+import express from 'express';
+import { cellphone } from 'ecuador-validator';
+
+const app = express();
+app.use(express.json());
+
+app.post('/contactos', (req, res) => {
+  const { celular } = req.body;
+  // cellphone() lanza un Error si recibe algo que no es string ni number
+  if (typeof celular !== 'string' || !cellphone(celular)) {
+    return res.status(400).json({ error: 'Celular inválido' });
+  }
+  res.status(201).json({ celular });
+});
+
+app.listen(3000);
 ```
 
 ## Ejecutar localmente
