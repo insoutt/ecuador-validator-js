@@ -41,6 +41,7 @@ validator.placaCar(placa: string, strict?: boolean): boolean;
 validator.placaMoto(placa: string, strict?: boolean): boolean;
 validator.placaDiplomatica(placa: string, strict?: boolean): boolean;
 validator.placaTemporal(placa: string, strict?: boolean): boolean;
+validator.placaFuerzasArmadas(placa: string, strict?: boolean): boolean;
 validator.placa(placa: string, strict?: boolean): boolean;
 ```
 
@@ -162,15 +163,31 @@ validator.placaTemporal('it0654', true); // false — strict solo acepta mayúsc
 validator.placaTemporal('IT0654', true); // true
 ```
 
+### Placa de Fuerzas Armadas — `placaFuerzasArmadas()`
+
+Valida placas de las Fuerzas Armadas: `F` + `T` (Ejército) o `N` (Armada) + una letra, o `FAE` (Fuerza Aérea), seguido de 4 dígitos (formato actual) o 3 dígitos (formato antiguo), sin guion. Acepta un segundo parámetro opcional `strict` (por defecto `false`). En modo normal no distingue mayúsculas de minúsculas; con `strict: true` solo se aceptan mayúsculas.
+
+```js
+validator.placaFuerzasArmadas('FTA1234'); // true — Ejército
+validator.placaFuerzasArmadas('FNB0123'); // true — Armada
+validator.placaFuerzasArmadas('FAE123'); // true — Fuerza Aérea, formato antiguo
+validator.placaFuerzasArmadas('fta1234'); // true — acepta minúsculas
+validator.placaFuerzasArmadas('FXA1234'); // false — prefijo inválido
+validator.placaFuerzasArmadas('FTA-1234'); // false — no se acepta el guion
+validator.placaFuerzasArmadas('fta1234', true); // false — strict solo acepta mayúsculas
+validator.placaFuerzasArmadas('FTA1234', true); // true
+```
+
 ### Cualquier placa — `placa()`
 
-Valida una placa de cualquier tipo: auto, moto, diplomática o de internación temporal. Acepta un segundo parámetro opcional `strict` (por defecto `false`). En modo normal no distingue mayúsculas de minúsculas; con `strict: true` solo se aceptan mayúsculas.
+Valida una placa de cualquier tipo: auto, moto, diplomática, de internación temporal o de Fuerzas Armadas. Acepta un segundo parámetro opcional `strict` (por defecto `false`). En modo normal no distingue mayúsculas de minúsculas; con `strict: true` solo se aceptan mayúsculas.
 
 ```js
 validator.placa('PBA0389'); // true — auto
 validator.placa('AA049E'); // true — moto
 validator.placa('CD0012'); // true — diplomática
 validator.placa('IT0654'); // true — internación temporal
+validator.placa('FAE1234'); // true — Fuerzas Armadas
 validator.placa('PBA-0389'); // false — no se acepta el guion
 validator.placa('pba0389', true); // false — strict solo acepta mayúsculas
 ```

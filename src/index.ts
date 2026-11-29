@@ -224,12 +224,23 @@ export function placaTemporal(placa: string, strict = false): boolean {
   return /^IT[0-9]{4}$/.test(placa.toLocaleUpperCase());
 }
 
+export function placaFuerzasArmadas(placa: string, strict = false): boolean {
+  if (typeof placa !== 'string') {
+    throw new Error('El número de placa debe ser un string');
+  }
+
+  if (strict && placa !== placa.toLocaleUpperCase()) return false;
+
+  return /^F(T[A-Z]|N[A-Z]|AE)[0-9]{3,4}$/.test(placa.toLocaleUpperCase());
+}
+
 export function placa(placa: string, strict = false): boolean {
   return (
     placaCar(placa, strict) ||
     placaMoto(placa, strict) ||
     placaDiplomatica(placa, strict) ||
-    placaTemporal(placa, strict)
+    placaTemporal(placa, strict) ||
+    placaFuerzasArmadas(placa, strict)
   );
 }
 
