@@ -45,7 +45,7 @@ validator.placaFuerzasArmadas(placa: string, strict?: boolean): boolean;
 validator.placa(placa: string, strict?: boolean): boolean;
 ```
 
-Todos los métodos aceptan `string` (recomendado) y, salvo las placas, también `number`. Ojo: un `number` pierde los ceros iniciales (`ci(0910985993)` se convierte en `'910985993'`), así que usa siempre `string` para valores que empiezan con cero. Cualquier otro tipo de dato lanza un `Error`.
+Todos los métodos aceptan `string` (recomendado) y, salvo las placas, también `number`. Ojo: un `number` pierde los ceros iniciales (`ci(0910985993)` se convierte en `'910985993'`), así que usa siempre `string` para valores que empiezan con cero. Cualquier otro tipo de dato lanza un `Error`. Los métodos de placas solo aceptan caracteres ASCII: una placa con letras como `ı`, `ñ` o `á` devuelve `false`, y el resultado no depende del idioma configurado en el entorno.
 
 ### Cédula — `ci()`
 
