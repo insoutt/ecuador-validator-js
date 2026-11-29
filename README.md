@@ -165,12 +165,13 @@ validator.placaTemporal('IT0654', true); // true
 
 ### Placa de Fuerzas Armadas — `placaFuerzasArmadas()`
 
-Valida placas de las Fuerzas Armadas: `F` + `T` (Ejército) o `N` (Armada) + una letra, o `FAE` (Fuerza Aérea), seguido de 4 dígitos (formato actual) o 3 dígitos (formato antiguo), sin guion. Acepta un segundo parámetro opcional `strict` (por defecto `false`). En modo normal no distingue mayúsculas de minúsculas; con `strict: true` solo se aceptan mayúsculas.
+Valida placas de las Fuerzas Armadas: `F` + `T` (Ejército) o `N` (Armada) + una letra, o `FAE` (Fuerza Aérea), seguido de 4 dígitos, sin guion. Acepta un segundo parámetro opcional `strict` (por defecto `false`). En modo normal no distingue mayúsculas de minúsculas; con `strict: true` solo se aceptan mayúsculas.
 
 ```js
 validator.placaFuerzasArmadas('FTA1234'); // true — Ejército
 validator.placaFuerzasArmadas('FNB0123'); // true — Armada
-validator.placaFuerzasArmadas('FAE123'); // true — Fuerza Aérea, formato antiguo
+validator.placaFuerzasArmadas('FAE0001'); // true — Fuerza Aérea
+validator.placaFuerzasArmadas('FAE123'); // false — solo 4 dígitos
 validator.placaFuerzasArmadas('fta1234'); // true — acepta minúsculas
 validator.placaFuerzasArmadas('FXA1234'); // false — prefijo inválido
 validator.placaFuerzasArmadas('FTA-1234'); // false — no se acepta el guion

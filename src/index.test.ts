@@ -157,15 +157,15 @@ describe('Validate Placa Fuerzas Armadas', function () {
     expect(validator.placaFuerzasArmadas('FTA12345')).toBe(false);
     expect(validator.placaFuerzasArmadas('FTA-1234')).toBe(false);
     expect(validator.placaFuerzasArmadas('PTA1234')).toBe(false);
+    expect(validator.placaFuerzasArmadas('FTA123')).toBe(false);
+    expect(validator.placaFuerzasArmadas('FAE123')).toBe(false);
+    expect(validator.placaFuerzasArmadas('FNB123')).toBe(false);
   });
 
   it('Valid Placa Fuerzas Armadas', function () {
     expect(validator.placaFuerzasArmadas('FTA1234')).toBe(true);
     expect(validator.placaFuerzasArmadas('FNB0123')).toBe(true);
-    expect(validator.placaFuerzasArmadas('FNB123')).toBe(true);
     expect(validator.placaFuerzasArmadas('FAE0001')).toBe(true);
-    expect(validator.placaFuerzasArmadas('FTA123')).toBe(true);
-    expect(validator.placaFuerzasArmadas('FAE123')).toBe(true);
   });
 });
 
@@ -177,6 +177,7 @@ describe('Validate Placa', function () {
     expect(validator.placa('IT-0654')).toBe(false);
     expect(validator.placa('PBA-0389')).toBe(false);
     expect(validator.placa('')).toBe(false);
+    expect(validator.placa('FTA123')).toBe(false);
   });
 
   it('Valid Placa of any type', function () {
@@ -185,7 +186,6 @@ describe('Validate Placa', function () {
     expect(validator.placa('CD0012')).toBe(true);
     expect(validator.placa('IT0654')).toBe(true);
     expect(validator.placa('FAE1234')).toBe(true);
-    expect(validator.placa('FTA123')).toBe(true);
   });
 
   it('Respects strict mode', function () {
@@ -211,12 +211,12 @@ describe('Validate Placa', function () {
     expect(validator.placaDiplomatica('oı1234')).toBe(false);
     expect(validator.placaTemporal('ıt0654')).toBe(false);
     expect(validator.placaFuerzasArmadas('FTı1234')).toBe(false);
-    expect(validator.placaFuerzasArmadas('FNſ123')).toBe(false);
+    expect(validator.placaFuerzasArmadas('FNſ1234')).toBe(false);
     expect(validator.placa('pıa0389')).toBe(false);
     expect(validator.placa('oı1234')).toBe(false);
     expect(validator.placa('ıt0654')).toBe(false);
     expect(validator.placa('FTı1234')).toBe(false);
-    expect(validator.placa('FNſ123')).toBe(false);
+    expect(validator.placa('FNſ1234')).toBe(false);
   });
 
   it('Accepts lowercase ASCII i regardless of locale', function () {

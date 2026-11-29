@@ -243,7 +243,7 @@ export function placaFuerzasArmadas(placa: string, strict = false): boolean {
 
   if (strict && placa !== placa.toUpperCase()) return false;
 
-  return /^F(T[A-Z]|N[A-Z]|AE)[0-9]{3,4}$/.test(placa.toUpperCase());
+  return /^F(T[A-Z]|N[A-Z]|AE)[0-9]{4}$/.test(placa.toUpperCase());
 }
 
 export function placa(placa: string, strict = false): boolean {
