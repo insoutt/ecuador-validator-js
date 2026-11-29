@@ -140,6 +140,7 @@ describe('Validate Placa Temporal', function () {
     expect(validator.placaTemporal('IT-0654')).toBe(false);
     expect(validator.placaTemporal('CD0012')).toBe(false);
     expect(validator.placaTemporal('IX0654')).toBe(false);
+    expect(validator.placaTemporal('IT06540')).toBe(false);
   });
 
   it('Valid Placa Temporal', function () {
@@ -161,6 +162,7 @@ describe('Validate Placa Fuerzas Armadas', function () {
   it('Valid Placa Fuerzas Armadas', function () {
     expect(validator.placaFuerzasArmadas('FTA1234')).toBe(true);
     expect(validator.placaFuerzasArmadas('FNB0123')).toBe(true);
+    expect(validator.placaFuerzasArmadas('FNB123')).toBe(true);
     expect(validator.placaFuerzasArmadas('FAE0001')).toBe(true);
     expect(validator.placaFuerzasArmadas('FTA123')).toBe(true);
     expect(validator.placaFuerzasArmadas('FAE123')).toBe(true);
@@ -190,6 +192,18 @@ describe('Validate Placa', function () {
     expect(validator.placa('pba0389')).toBe(true);
     expect(validator.placa('pba0389', true)).toBe(false);
     expect(validator.placa('PBA0389', true)).toBe(true);
+    expect(validator.placa('aa049e')).toBe(true);
+    expect(validator.placa('aa049e', true)).toBe(false);
+    expect(validator.placa('AA049E', true)).toBe(true);
+    expect(validator.placa('cd0012')).toBe(true);
+    expect(validator.placa('cd0012', true)).toBe(false);
+    expect(validator.placa('CD0012', true)).toBe(true);
+    expect(validator.placa('it0654')).toBe(true);
+    expect(validator.placa('it0654', true)).toBe(false);
+    expect(validator.placa('IT0654', true)).toBe(true);
+    expect(validator.placa('fae1234')).toBe(true);
+    expect(validator.placa('fae1234', true)).toBe(false);
+    expect(validator.placa('FAE1234', true)).toBe(true);
   });
 
   it('Throws on non-string input', function () {
@@ -253,24 +267,25 @@ describe('Throws on invalid input type', function () {
     expect(() => validator.placaMoto(123456 as unknown as string)).toThrow(
       Error,
     );
+    const msg = 'El número de placa debe ser un string';
     expect(() => validator.placaDiplomatica(null as unknown as string)).toThrow(
-      Error,
+      msg,
     );
     expect(() =>
       validator.placaDiplomatica(123456 as unknown as string),
-    ).toThrow(Error);
+    ).toThrow(msg);
     expect(() => validator.placaTemporal(null as unknown as string)).toThrow(
-      Error,
+      msg,
     );
     expect(() => validator.placaTemporal(120654 as unknown as string)).toThrow(
-      Error,
+      msg,
     );
     expect(() =>
       validator.placaFuerzasArmadas(null as unknown as string),
-    ).toThrow(Error);
+    ).toThrow(msg);
     expect(() =>
       validator.placaFuerzasArmadas(120654 as unknown as string),
-    ).toThrow(Error);
+    ).toThrow(msg);
   });
 });
 
