@@ -16,14 +16,6 @@
 
 Valida la **cédula ecuatoriana** (código de provincia y dígito verificador), el **RUC** de personas naturales, entidades públicas y sociedades privadas o extranjeras, números de **celular** y de **teléfono convencional**, y **placas** de autos, motos, diplomáticas, de internación temporal y de Fuerzas Armadas. Funciona en Node.js y en el navegador, incluye tipos de TypeScript y no tiene dependencias.
 
-## In English
-
-Ecuador ID (cédula), RUC (tax ID), phone number and license plate validator for JavaScript and TypeScript. Zero dependencies, ships its own type definitions, ESM only.
-
-```bash
-npm install ecuador-validator
-```
-
 ## Comenzando
 
 ### Instalación
@@ -195,7 +187,7 @@ validator.placaFuerzasArmadas('fta1234', true); // false — strict solo acepta 
 validator.placaFuerzasArmadas('FTA1234', true); // true
 ```
 
-### Validar cualquier placa — `placa()`
+### Validar placa en Ecuador — `placa()`
 
 Valida una placa de cualquier tipo: auto, moto, diplomática, de internación temporal o de Fuerzas Armadas. Acepta un segundo parámetro opcional `strict` (por defecto `false`). En modo normal no distingue mayúsculas de minúsculas; con `strict: true` solo se aceptan mayúsculas.
 
