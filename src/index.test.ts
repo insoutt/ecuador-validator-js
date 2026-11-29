@@ -206,6 +206,26 @@ describe('Validate Placa', function () {
     expect(validator.placa('FAE1234', true)).toBe(true);
   });
 
+  it('Rejects non-ASCII lookalikes', function () {
+    expect(validator.placaCar('pıa0389')).toBe(false);
+    expect(validator.placaDiplomatica('oı1234')).toBe(false);
+    expect(validator.placaTemporal('ıt0654')).toBe(false);
+    expect(validator.placaFuerzasArmadas('FTı1234')).toBe(false);
+    expect(validator.placaFuerzasArmadas('FNſ123')).toBe(false);
+    expect(validator.placa('pıa0389')).toBe(false);
+    expect(validator.placa('oı1234')).toBe(false);
+    expect(validator.placa('ıt0654')).toBe(false);
+    expect(validator.placa('FTı1234')).toBe(false);
+    expect(validator.placa('FNſ123')).toBe(false);
+  });
+
+  it('Accepts lowercase ASCII i regardless of locale', function () {
+    expect(validator.placaCar('pia0389')).toBe(true);
+    expect(validator.placaTemporal('it0654')).toBe(true);
+    expect(validator.placa('pia0389')).toBe(true);
+    expect(validator.placa('it0654')).toBe(true);
+  });
+
   it('Throws on non-string input', function () {
     expect(() => validator.placa(null as unknown as string)).toThrow(
       'El número de placa debe ser un string',
