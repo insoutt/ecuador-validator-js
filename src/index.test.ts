@@ -117,6 +117,125 @@ describe('Validate Placa Moto', function () {
   });
 });
 
+describe('Validate Placa Diplomatica', function () {
+  it('Invalid Placa Diplomatica', function () {
+    expect(validator.placaDiplomatica('CX0012')).toBe(false);
+    expect(validator.placaDiplomatica('CD012')).toBe(false);
+    expect(validator.placaDiplomatica('CD00123')).toBe(false);
+    expect(validator.placaDiplomatica('CD-0012')).toBe(false);
+    expect(validator.placaDiplomatica('IT0654')).toBe(false);
+  });
+
+  it('Valid Placa Diplomatica', function () {
+    expect(validator.placaDiplomatica('CD0012')).toBe(true);
+    expect(validator.placaDiplomatica('CC0001')).toBe(true);
+    expect(validator.placaDiplomatica('OI1234')).toBe(true);
+    expect(validator.placaDiplomatica('AT0500')).toBe(true);
+  });
+});
+
+describe('Validate Placa Temporal', function () {
+  it('Invalid Placa Temporal', function () {
+    expect(validator.placaTemporal('IT654')).toBe(false);
+    expect(validator.placaTemporal('IT-0654')).toBe(false);
+    expect(validator.placaTemporal('CD0012')).toBe(false);
+    expect(validator.placaTemporal('IX0654')).toBe(false);
+    expect(validator.placaTemporal('IT06540')).toBe(false);
+  });
+
+  it('Valid Placa Temporal', function () {
+    expect(validator.placaTemporal('IT0654')).toBe(true);
+  });
+});
+
+describe('Validate Placa Fuerzas Armadas', function () {
+  it('Invalid Placa Fuerzas Armadas', function () {
+    expect(validator.placaFuerzasArmadas('FXA1234')).toBe(false);
+    expect(validator.placaFuerzasArmadas('FA1234')).toBe(false);
+    expect(validator.placaFuerzasArmadas('FAB1234')).toBe(false);
+    expect(validator.placaFuerzasArmadas('FTA12')).toBe(false);
+    expect(validator.placaFuerzasArmadas('FTA12345')).toBe(false);
+    expect(validator.placaFuerzasArmadas('FTA-1234')).toBe(false);
+    expect(validator.placaFuerzasArmadas('PTA1234')).toBe(false);
+    expect(validator.placaFuerzasArmadas('FTA123')).toBe(false);
+    expect(validator.placaFuerzasArmadas('FAE123')).toBe(false);
+    expect(validator.placaFuerzasArmadas('FNB123')).toBe(false);
+  });
+
+  it('Valid Placa Fuerzas Armadas', function () {
+    expect(validator.placaFuerzasArmadas('FTA1234')).toBe(true);
+    expect(validator.placaFuerzasArmadas('FNB0123')).toBe(true);
+    expect(validator.placaFuerzasArmadas('FAE0001')).toBe(true);
+  });
+});
+
+describe('Validate Placa', function () {
+  it('Invalid Placa', function () {
+    expect(validator.placa('PBA038')).toBe(false);
+    expect(validator.placa('DAB0389')).toBe(false);
+    expect(validator.placa('CX0012')).toBe(false);
+    expect(validator.placa('IT-0654')).toBe(false);
+    expect(validator.placa('PBA-0389')).toBe(false);
+    expect(validator.placa('')).toBe(false);
+    expect(validator.placa('FTA123')).toBe(false);
+  });
+
+  it('Valid Placa of any type', function () {
+    expect(validator.placa('PBA0389')).toBe(true);
+    expect(validator.placa('AA049E')).toBe(true);
+    expect(validator.placa('CD0012')).toBe(true);
+    expect(validator.placa('IT0654')).toBe(true);
+    expect(validator.placa('FAE1234')).toBe(true);
+  });
+
+  it('Respects strict mode', function () {
+    expect(validator.placa('pba0389')).toBe(true);
+    expect(validator.placa('pba0389', true)).toBe(false);
+    expect(validator.placa('PBA0389', true)).toBe(true);
+    expect(validator.placa('aa049e')).toBe(true);
+    expect(validator.placa('aa049e', true)).toBe(false);
+    expect(validator.placa('AA049E', true)).toBe(true);
+    expect(validator.placa('cd0012')).toBe(true);
+    expect(validator.placa('cd0012', true)).toBe(false);
+    expect(validator.placa('CD0012', true)).toBe(true);
+    expect(validator.placa('it0654')).toBe(true);
+    expect(validator.placa('it0654', true)).toBe(false);
+    expect(validator.placa('IT0654', true)).toBe(true);
+    expect(validator.placa('fae1234')).toBe(true);
+    expect(validator.placa('fae1234', true)).toBe(false);
+    expect(validator.placa('FAE1234', true)).toBe(true);
+  });
+
+  it('Rejects non-ASCII lookalikes', function () {
+    expect(validator.placaCar('pıa0389')).toBe(false);
+    expect(validator.placaDiplomatica('oı1234')).toBe(false);
+    expect(validator.placaTemporal('ıt0654')).toBe(false);
+    expect(validator.placaFuerzasArmadas('FTı1234')).toBe(false);
+    expect(validator.placaFuerzasArmadas('FNſ1234')).toBe(false);
+    expect(validator.placa('pıa0389')).toBe(false);
+    expect(validator.placa('oı1234')).toBe(false);
+    expect(validator.placa('ıt0654')).toBe(false);
+    expect(validator.placa('FTı1234')).toBe(false);
+    expect(validator.placa('FNſ1234')).toBe(false);
+  });
+
+  it('Accepts lowercase ASCII i regardless of locale', function () {
+    expect(validator.placaCar('pia0389')).toBe(true);
+    expect(validator.placaTemporal('it0654')).toBe(true);
+    expect(validator.placa('pia0389')).toBe(true);
+    expect(validator.placa('it0654')).toBe(true);
+  });
+
+  it('Throws on non-string input', function () {
+    expect(() => validator.placa(null as unknown as string)).toThrow(
+      'El número de placa debe ser un string',
+    );
+    expect(() => validator.placa(120654 as unknown as string)).toThrow(
+      'El número de placa debe ser un string',
+    );
+  });
+});
+
 describe('Validate Telephone', function () {
   it('Invalid Telephone', function () {
     expect(validator.telephone('28947980')).toBe(false);
@@ -168,6 +287,25 @@ describe('Throws on invalid input type', function () {
     expect(() => validator.placaMoto(123456 as unknown as string)).toThrow(
       Error,
     );
+    const msg = 'El número de placa debe ser un string';
+    expect(() => validator.placaDiplomatica(null as unknown as string)).toThrow(
+      msg,
+    );
+    expect(() =>
+      validator.placaDiplomatica(123456 as unknown as string),
+    ).toThrow(msg);
+    expect(() => validator.placaTemporal(null as unknown as string)).toThrow(
+      msg,
+    );
+    expect(() => validator.placaTemporal(120654 as unknown as string)).toThrow(
+      msg,
+    );
+    expect(() =>
+      validator.placaFuerzasArmadas(null as unknown as string),
+    ).toThrow(msg);
+    expect(() =>
+      validator.placaFuerzasArmadas(120654 as unknown as string),
+    ).toThrow(msg);
   });
 });
 
@@ -199,6 +337,15 @@ describe('Strict plate validation', function () {
     expect(validator.placaMoto('AA012E', true)).toBe(true);
     expect(validator.placaCar('Abc0123', true)).toBe(false);
     expect(validator.placaMoto('aA012E', true)).toBe(false);
+    expect(validator.placaDiplomatica('cd0012')).toBe(true);
+    expect(validator.placaDiplomatica('cd0012', true)).toBe(false);
+    expect(validator.placaDiplomatica('CD0012', true)).toBe(true);
+    expect(validator.placaTemporal('it0654')).toBe(true);
+    expect(validator.placaTemporal('it0654', true)).toBe(false);
+    expect(validator.placaTemporal('IT0654', true)).toBe(true);
+    expect(validator.placaFuerzasArmadas('fta1234')).toBe(true);
+    expect(validator.placaFuerzasArmadas('fta1234', true)).toBe(false);
+    expect(validator.placaFuerzasArmadas('FTA1234', true)).toBe(true);
   });
 });
 

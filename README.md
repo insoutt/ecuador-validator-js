@@ -39,9 +39,13 @@ validator.cellphone(cellphone: string | number, type?: 'simple' | 'code'): boole
 validator.telephone(telephone: string | number, type?: 'simple' | 'code' | 'international'): boolean;
 validator.placaCar(placa: string, strict?: boolean): boolean;
 validator.placaMoto(placa: string, strict?: boolean): boolean;
+validator.placaDiplomatica(placa: string, strict?: boolean): boolean;
+validator.placaTemporal(placa: string, strict?: boolean): boolean;
+validator.placaFuerzasArmadas(placa: string, strict?: boolean): boolean;
+validator.placa(placa: string, strict?: boolean): boolean;
 ```
 
-Todos los métodos aceptan `string` (recomendado) y, salvo las placas, también `number`. Ojo: un `number` pierde los ceros iniciales (`ci(0910985993)` se convierte en `'910985993'`), así que usa siempre `string` para valores que empiezan con cero. Cualquier otro tipo de dato lanza un `Error`.
+Todos los métodos aceptan `string` (recomendado) y, salvo las placas, también `number`. Ojo: un `number` pierde los ceros iniciales (`ci(0910985993)` se convierte en `'910985993'`), así que usa siempre `string` para valores que empiezan con cero. Cualquier otro tipo de dato lanza un `Error`. Los métodos de placas solo aceptan caracteres ASCII: una placa con letras como `ı`, `ñ` o `á` devuelve `false`, y el resultado no depende del idioma configurado en el entorno.
 
 ### Cédula — `ci()`
 
@@ -131,6 +135,62 @@ validator.placaMoto('AA0123'); // false — formato incorrecto
 validator.placaMoto('DA039E'); // false — D no es un código de provincia
 validator.placaMoto('aa012e', true); // false — strict solo acepta mayúsculas
 validator.placaMoto('AA012E', true); // true
+```
+
+### Placa diplomática — `placaDiplomatica()`
+
+Valida placas diplomáticas y de organismos: prefijo `CC` (Cuerpo Consular), `CD` (Cuerpo Diplomático), `OI` (Organismo Internacional) o `AT` (Asistencia Técnica) + 4 dígitos, sin guion. Acepta un segundo parámetro opcional `strict` (por defecto `false`). En modo normal no distingue mayúsculas de minúsculas; con `strict: true` solo se aceptan mayúsculas.
+
+```js
+validator.placaDiplomatica('CD0012'); // true
+validator.placaDiplomatica('cd0012'); // true — acepta minúsculas
+validator.placaDiplomatica('CX0012'); // false — prefijo inválido
+validator.placaDiplomatica('CD-0012'); // false — no se acepta el guion
+validator.placaDiplomatica('cd0012', true); // false — strict solo acepta mayúsculas
+validator.placaDiplomatica('CD0012', true); // true
+```
+
+### Placa de internación temporal — `placaTemporal()`
+
+Valida placas de internación temporal: prefijo `IT` + 4 dígitos, sin guion. Acepta un segundo parámetro opcional `strict` (por defecto `false`). En modo normal no distingue mayúsculas de minúsculas; con `strict: true` solo se aceptan mayúsculas.
+
+```js
+validator.placaTemporal('IT0654'); // true
+validator.placaTemporal('it0654'); // true — acepta minúsculas
+validator.placaTemporal('IT654'); // false — faltan dígitos
+validator.placaTemporal('IT-0654'); // false — no se acepta el guion
+validator.placaTemporal('it0654', true); // false — strict solo acepta mayúsculas
+validator.placaTemporal('IT0654', true); // true
+```
+
+### Placa de Fuerzas Armadas — `placaFuerzasArmadas()`
+
+Valida placas de las Fuerzas Armadas: `F` + `T` (Ejército) o `N` (Armada) + una letra, o `FAE` (Fuerza Aérea), seguido de 4 dígitos, sin guion. Acepta un segundo parámetro opcional `strict` (por defecto `false`). En modo normal no distingue mayúsculas de minúsculas; con `strict: true` solo se aceptan mayúsculas.
+
+```js
+validator.placaFuerzasArmadas('FTA1234'); // true — Ejército
+validator.placaFuerzasArmadas('FNB0123'); // true — Armada
+validator.placaFuerzasArmadas('FAE0001'); // true — Fuerza Aérea
+validator.placaFuerzasArmadas('FAE123'); // false — solo 4 dígitos
+validator.placaFuerzasArmadas('fta1234'); // true — acepta minúsculas
+validator.placaFuerzasArmadas('FXA1234'); // false — prefijo inválido
+validator.placaFuerzasArmadas('FTA-1234'); // false — no se acepta el guion
+validator.placaFuerzasArmadas('fta1234', true); // false — strict solo acepta mayúsculas
+validator.placaFuerzasArmadas('FTA1234', true); // true
+```
+
+### Cualquier placa — `placa()`
+
+Valida una placa de cualquier tipo: auto, moto, diplomática, de internación temporal o de Fuerzas Armadas. Acepta un segundo parámetro opcional `strict` (por defecto `false`). En modo normal no distingue mayúsculas de minúsculas; con `strict: true` solo se aceptan mayúsculas.
+
+```js
+validator.placa('PBA0389'); // true — auto
+validator.placa('AA049E'); // true — moto
+validator.placa('CD0012'); // true — diplomática
+validator.placa('IT0654'); // true — internación temporal
+validator.placa('FAE1234'); // true — Fuerzas Armadas
+validator.placa('PBA-0389'); // false — no se acepta el guion
+validator.placa('pba0389', true); // false — strict solo acepta mayúsculas
 ```
 
 ## Ejecutar localmente

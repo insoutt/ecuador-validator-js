@@ -173,15 +173,19 @@ export function telephone(
   );
 }
 
+const NON_ASCII = /[\u0080-\uFFFF]/;
+
 export function placaCar(placa: string, strict = false): boolean {
   if (typeof placa !== 'string') {
     throw new Error('El número de placa debe ser un string');
   }
 
-  if (placa.length !== 7) return false;
-  if (strict && placa !== placa.toLocaleUpperCase()) return false;
+  if (NON_ASCII.test(placa)) return false;
 
-  placa = placa.toLocaleUpperCase();
+  if (placa.length !== 7) return false;
+  if (strict && placa !== placa.toUpperCase()) return false;
+
+  placa = placa.toUpperCase();
 
   const code = placa[0];
   if (code === undefined || !PLACA_CODES.includes(code)) return false;
@@ -194,14 +198,62 @@ export function placaMoto(placa: string, strict = false): boolean {
     throw new Error('El número de placa debe ser un string');
   }
 
-  if (placa.length !== 6) return false;
-  if (strict && placa !== placa.toLocaleUpperCase()) return false;
+  if (NON_ASCII.test(placa)) return false;
 
-  placa = placa.toLocaleUpperCase();
+  if (placa.length !== 6) return false;
+  if (strict && placa !== placa.toUpperCase()) return false;
+
+  placa = placa.toUpperCase();
   const code = placa[0];
   if (code === undefined || !PLACA_CODES.includes(code)) return false;
 
   return placa.search(/^[a-z]{2}[0-9]{3}[a-z]$/i) !== -1;
+}
+
+export function placaDiplomatica(placa: string, strict = false): boolean {
+  if (typeof placa !== 'string') {
+    throw new Error('El número de placa debe ser un string');
+  }
+
+  if (NON_ASCII.test(placa)) return false;
+
+  if (strict && placa !== placa.toUpperCase()) return false;
+
+  return /^(CC|CD|OI|AT)[0-9]{4}$/.test(placa.toUpperCase());
+}
+
+export function placaTemporal(placa: string, strict = false): boolean {
+  if (typeof placa !== 'string') {
+    throw new Error('El número de placa debe ser un string');
+  }
+
+  if (NON_ASCII.test(placa)) return false;
+
+  if (strict && placa !== placa.toUpperCase()) return false;
+
+  return /^IT[0-9]{4}$/.test(placa.toUpperCase());
+}
+
+export function placaFuerzasArmadas(placa: string, strict = false): boolean {
+  if (typeof placa !== 'string') {
+    throw new Error('El número de placa debe ser un string');
+  }
+
+  if (NON_ASCII.test(placa)) return false;
+
+  if (strict && placa !== placa.toUpperCase()) return false;
+
+  return /^F(T[A-Z]|N[A-Z]|AE)[0-9]{4}$/.test(placa.toUpperCase());
+}
+
+export function placa(placa: string, strict = false): boolean {
+  return (
+    placaCar(placa, strict) ||
+    placaMoto(placa, strict) ||
+    placaDiplomatica(placa, strict) ||
+    placaTemporal(placa, strict) ||
+    placaFuerzasArmadas(placa, strict)
+  );
 }
 
 function isNumber(value: string): boolean {
